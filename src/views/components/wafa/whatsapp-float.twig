@@ -1,0 +1,12 @@
+{#
+Floating WhatsApp button, mobile only. Include once at the end of the master
+layout's <body>. Ink black (not WhatsApp green) to stay with the brand.
+Sits on the left so it never covers the cart/add-to-cart bar on the right in RTL.
+#}
+{% set wa = theme.settings.get('wafa_whatsapp') %}
+{% if wa and theme.settings.get('wafa_floating_whatsapp', true) %}
+  <a href="https://wa.me/{{ wa }}" aria-label="{{ trans('wafa.whatsapp_cta') }}" rel="noopener"
+     class="wafa-wa-float fixed bottom-5 left-4 z-40 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-wafa-ink text-wafa-bg shadow-[0_6px_18px_rgba(28,24,22,.25)] md:hidden">
+    {% include 'components.wafa.icon' with {name: 'whatsapp', size: 24} %}
+  </a>
+{% endif %}

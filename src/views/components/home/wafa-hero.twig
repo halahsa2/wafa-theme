@@ -1,0 +1,57 @@
+{#
+| Variable                   | Type   | Description                                         |
+|----------------------------|--------|-----------------------------------------------------|
+| component.image            | string | Desktop photo, landscape ~2400x1000                 |
+| component.image_mobile     | string | Mobile photo, portrait ~900x1400 (optional)         |
+| component.eyebrow          | string | Small uppercase line above the title                |
+| component.title            | string | Main headline                                       |
+| component.description      | string | Short paragraph                                     |
+| component.primary_label    | string | Primary button text                                 |
+| component.primary_url      | string | Primary button link                                 |
+| component.secondary_label  | string | Secondary button text                               |
+| component.secondary_url    | string | Secondary button link                               |
+| component.caption          | string | Gown name shown in the photo corner                 |
+| position                   | int    | Sort index of this component on the page            |
+
+Full-width hero, attached directly under the header (no gap, no border).
+The photo has the model on the left; the text always sits on the right
+(physical side) so it never covers the dress, in Arabic and English.
+#}
+<section class="wafa-hero relative w-full overflow-hidden bg-wafa-blush" aria-labelledby="wafa-hero-title-{{ position }}">
+  <picture>
+    {% if component.image_mobile %}
+      <source media="(max-width: 767px)" srcset="{{ component.image_mobile }}">
+    {% endif %}
+    <img src="{{ component.image }}"
+         alt="{{ component.caption|default(component.title)|e('html_attr') }}"
+         class="wafa-hero__img absolute inset-0 h-full w-full object-cover"
+         {% if position == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+  </picture>
+
+  <div class="wafa-hero__content">
+    {% if component.eyebrow %}
+      <p class="wafa-label text-[#5E4F48]">{{ component.eyebrow }}</p>
+    {% endif %}
+
+    <h1 id="wafa-hero-title-{{ position }}" class="wafa-display text-wafa-hero">{{ component.title }}</h1>
+
+    {% if component.description %}
+      <p class="max-w-[470px] text-base leading-[1.9] text-[#3F3530]">{{ component.description }}</p>
+    {% endif %}
+
+    <div class="flex flex-wrap gap-3">
+      {% if component.primary_label and component.primary_url %}
+        <a href="{{ component.primary_url }}" class="wafa-btn">{{ component.primary_label }}</a>
+      {% endif %}
+      {% if component.secondary_label and component.secondary_url %}
+        <a href="{{ component.secondary_url }}" class="wafa-btn wafa-btn--ghost bg-[rgba(246,241,236,.35)]">{{ component.secondary_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if component.caption %}
+    <p class="absolute bottom-5 left-6 hidden text-[13px] text-[#3F3530] md:block">
+      <span class="wafa-latin-title text-xl">{{ component.caption }}</span>
+    </p>
+  {% endif %}
+</section>

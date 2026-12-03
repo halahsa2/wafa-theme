@@ -1,0 +1,20 @@
+{#
+Fonts and brand colour variables. Include inside <head> of layouts/master.twig,
+right after {% hook 'head:start' %}:
+
+  {% include 'components.wafa.head' %}
+
+Colours come from the theme settings, so Wafa can change them from the
+dashboard without a rebuild.
+#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --wafa-bg: {{ theme.settings.get('wafa_color_bg', '#F6F1EC') }};
+    --wafa-blush: {{ theme.settings.get('wafa_color_blush', '#EFE4DB') }};
+    --wafa-ink: {{ theme.settings.get('wafa_color_ink', '#1C1816') }};
+    --wafa-accent: {{ theme.settings.get('wafa_color_accent', '#6B2737') }};
+  }
+</style>

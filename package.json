@@ -1,11 +1,11 @@
 {
-  "name": "theme-raed",
+  "name": "wafa-theme",
   "version": "1.358.0",
-  "description": "Salla Theme",
+  "description": "Wafa by Wafa Albani \u2014 Salla theme (based on Theme Raed)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SallaApp/theme-raed.git"
+    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/wafa-theme.git"
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",

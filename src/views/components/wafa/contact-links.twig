@@ -1,0 +1,40 @@
+{#
+Shared contact links. Reads the store-wide settings once, so the number,
+Instagram, email and hours are only ever entered in one place.
+
+Include with:
+  {% include 'components.wafa.contact-links' with {variant: 'footer'} %}   (check include syntax against Raed)
+
+| Variable | Values                  | Description                                  |
+|----------|-------------------------|----------------------------------------------|
+| variant  | 'footer' | 'inline'     | footer = stacked column on ink background;   |
+|          |                         | inline = one row (slim footers, About page)  |
+#}
+{% set wa     = theme.settings.get('wafa_whatsapp') %}
+{% set ig     = theme.settings.get('wafa_instagram') %}
+{% set email  = theme.settings.get('wafa_email') %}
+{% set hours  = theme.settings.get('wafa_hours') %}
+{% set footer = (variant|default('footer')) == 'footer' %}
+
+<ul class="{{ footer ? 'flex flex-col gap-3.5' : 'flex flex-wrap items-center gap-7' }} text-sm" role="list">
+  {% if wa %}
+    <li><a href="https://wa.me/{{ wa }}" class="flex items-center gap-2.5 text-wafa-cream hover:text-white" rel="noopener">
+      {% include 'components.wafa.icon' with {name: 'whatsapp'} %}<span dir="ltr" class="font-wafa-latin">+{{ wa }}</span>
+    </a></li>
+  {% endif %}
+  {% if ig %}
+    <li><a href="https://instagram.com/{{ ig }}" class="flex items-center gap-2.5 text-wafa-cream hover:text-white" rel="noopener">
+      {% include 'components.wafa.icon' with {name: 'instagram'} %}<span dir="ltr" class="font-wafa-latin">@{{ ig }}</span>
+    </a></li>
+  {% endif %}
+  {% if email %}
+    <li><a href="mailto:{{ email }}" class="flex items-center gap-2.5 text-wafa-cream hover:text-white">
+      {% include 'components.wafa.icon' with {name: 'mail'} %}<span>{{ email }}</span>
+    </a></li>
+  {% endif %}
+  {% if hours and footer %}
+    <li class="flex items-center gap-2.5 text-[#CDBFB4]">
+      {% include 'components.wafa.icon' with {name: 'clock'} %}<span>{{ hours }}</span>
+    </li>
+  {% endif %}
+</ul>

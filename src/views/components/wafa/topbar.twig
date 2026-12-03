@@ -1,0 +1,18 @@
+{#
+Announcement bar above the header. Include at the very top of the master
+layout, before the header. Text and on/off come from theme settings;
+the line links to WhatsApp when a number is set.
+#}
+{% if theme.settings.get('wafa_topbar_enabled', true) %}
+  {% set wa = theme.settings.get('wafa_whatsapp') %}
+  {% set text = theme.settings.get('wafa_topbar_text') %}
+  <div class="bg-wafa-ink px-4 py-2.5 text-center text-[13px] text-wafa-cream">
+    {% if wa %}
+      <a href="https://wa.me/{{ wa }}" class="inline-flex items-center gap-1.5 text-wafa-cream hover:text-white" rel="noopener">
+        {% include 'components.wafa.icon' with {name: 'whatsapp', size: 15} %}<span>{{ text }}</span>
+      </a>
+    {% else %}
+      {{ text }}
+    {% endif %}
+  </div>
+{% endif %}

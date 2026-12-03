@@ -1,0 +1,51 @@
+{#
+| Variable                 | Type     | Description                                   |
+|--------------------------|----------|-----------------------------------------------|
+| component.title_latin    | string   | Italic Latin title, e.g. "Evening Dresses"    |
+| component.title          | string   | Section title                                 |
+| component.description    | string   | Short paragraph beside the title              |
+| component.looks          | array    | Up to 8 looks                                 |
+| look.image               | string   | 2:3 portrait, head and hem inside the frame   |
+| look.name_latin          | string   | e.g. "L'Éclat"                                |
+| look.name                | string   | e.g. "ليكلا"                                  |
+| look.url                 | string   | Link (usually the made-to-order page)         |
+| position                 | int      | Sort index of this component on the page      |
+
+A showcase, not products: made-to-order looks have no fixed price.
+Scrolls horizontally on small screens.
+#}
+<section class="wafa-section bg-wafa-blush" aria-labelledby="wafa-looks-title-{{ position }}">
+  <div class="wafa-container">
+    <header class="wafa-section-head">
+      <div>
+        {% if component.title_latin %}
+          <p class="wafa-latin-title text-wafa-latin-h2" lang="en">{{ component.title_latin }}</p>
+        {% endif %}
+        <h2 id="wafa-looks-title-{{ position }}" class="wafa-display mt-2.5 text-wafa-h2">{{ component.title }}</h2>
+      </div>
+      {% if component.description %}
+        <p class="max-w-[420px] text-[15px] leading-[1.9] text-wafa-body">{{ component.description }}</p>
+      {% endif %}
+    </header>
+  </div>
+
+  <ul class="wafa-looks" role="list">
+    {% for index, look in component.looks %}
+      <li>
+        <a href="{{ look.url|default('#') }}" class="wafa-card group flex flex-col gap-3.5">
+          <span class="block aspect-wafa-look overflow-hidden bg-[#E6D8CC]">
+            <img src="{{ look.image }}" alt="{{ (look.name_latin ~ ' ' ~ look.name)|trim|e('html_attr') }}"
+                 class="h-full w-full object-cover object-top" loading="lazy">
+          </span>
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="wafa-latin-title text-2xl" lang="fr">{{ look.name_latin }}</span>
+            <span class="wafa-label text-wafa-muted">N°{{ '%02d'|format(index + 1) }}</span>
+          </span>
+          {% if look.name %}
+            <span class="-mt-2 text-sm text-wafa-body">{{ look.name }}</span>
+          {% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,23 @@
+{#
+"Question about the size?" box. Include on the product page directly under
+the Add to cart button (in views/pages/product/single.twig or Raed's
+equivalent). Shown only when the setting is on and a WhatsApp number is set.
+
+The WhatsApp message is pre-filled with the product name so Wafa knows
+which dress the customer means.
+#}
+{% set wa = theme.settings.get('wafa_whatsapp') %}
+{% if wa and theme.settings.get('wafa_product_whatsapp_box', true) %}
+  {% set msg = trans('wafa.size_question_msg') ~ ': ' ~ product.name %}
+  <div class="flex flex-wrap items-center justify-between gap-3.5 bg-wafa-blush px-5 py-[18px]">
+    <div class="text-sm leading-[1.7]">
+      <p class="font-medium">{{ trans('wafa.size_question') }}</p>
+      {% if theme.settings.get('wafa_hours') %}
+        <p class="text-wafa-body">{{ trans('wafa.reply_on_whatsapp') }} {{ theme.settings.get('wafa_hours') }}</p>
+      {% endif %}
+    </div>
+    <a href="https://wa.me/{{ wa }}?text={{ msg|url_encode }}" class="wafa-btn wafa-btn--ghost !px-[18px] !py-3 text-sm" rel="noopener">
+      {% include 'components.wafa.icon' with {name: 'whatsapp'} %}<span>{{ trans('wafa.whatsapp_us') }}</span>
+    </a>
+  </div>
+{% endif %}

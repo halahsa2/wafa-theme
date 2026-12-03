@@ -1,0 +1,42 @@
+{#
+| Variable              | Type   | Description                                  |
+|-----------------------|--------|----------------------------------------------|
+| component.image       | string | Side photo, ~900x1100                        |
+| component.title       | string | e.g. "كيف نبدأ تصميم فستانك؟"                 |
+| component.steps       | array  | 1–5 steps                                    |
+| step.title            | string | Step name                                    |
+| step.text             | string | Step description                             |
+| component.cta_label   | string | Button text                                  |
+| component.cta_url     | string | Button link                                  |
+| position              | int    | Sort index of this component on the page     |
+#}
+<section class="wafa-section" aria-labelledby="wafa-steps-title-{{ position }}">
+  <div class="wafa-container flex flex-wrap">
+    {% if component.image %}
+      <div class="min-h-[420px] flex-[1_1_380px] bg-wafa-blush md:min-h-[520px]">
+        <img src="{{ component.image }}" alt="" class="h-full w-full object-cover" loading="lazy">
+      </div>
+    {% endif %}
+
+    <div class="flex flex-[1.2_1_420px] flex-col justify-center gap-8 py-10 md:px-[clamp(24px,5vw,96px)]">
+      <p class="wafa-label text-wafa-muted" lang="en">Made to Order</p>
+      <h2 id="wafa-steps-title-{{ position }}" class="wafa-display text-[34px] leading-[1.4] md:text-[40px]">{{ component.title }}</h2>
+
+      <ol class="flex flex-col gap-5" role="list">
+        {% for index, step in component.steps %}
+          <li class="flex gap-5 border-t border-wafa-line pt-5">
+            <span class="wafa-latin-title w-11 shrink-0 text-[30px] text-wafa-accent" aria-hidden="true">{{ '%02d'|format(index + 1) }}</span>
+            <div>
+              <h3 class="text-[19px] font-medium">{{ step.title }}</h3>
+              <p class="text-[15px] leading-[1.8] text-wafa-body">{{ step.text }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+
+      {% if component.cta_label and component.cta_url %}
+        <a href="{{ component.cta_url }}" class="wafa-btn self-start">{{ component.cta_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>

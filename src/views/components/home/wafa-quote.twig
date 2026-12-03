@@ -1,0 +1,22 @@
+{#
+| Variable             | Type   | Description                              |
+|----------------------|--------|------------------------------------------|
+| component.show_logo  | bool   | Show the store logo above the quote      |
+| component.quote      | string | Brand quote                              |
+| component.signature  | string | e.g. "Wafa Albani · وفاء الباني"         |
+| component.dark       | bool   | Ink background with light text           |
+| position             | int    | Sort index of this component on the page |
+#}
+<section class="wafa-section text-center {{ component.dark ? 'bg-wafa-ink text-wafa-bg' : 'bg-wafa-blush' }}">
+  <div class="wafa-container">
+    {% if component.show_logo and store.logo %}
+      <img src="{{ store.logo }}" alt="" class="mx-auto mb-7 h-[70px] w-auto {{ component.dark ? 'invert' : '' }}" loading="lazy">
+    {% endif %}
+    <blockquote class="mx-auto max-w-[720px]">
+      <p class="wafa-display text-[24px] leading-[1.8] md:text-[28px]" style="white-space:pre-line">{{ component.quote }}</p>
+      {% if component.signature %}
+        <footer class="wafa-label mt-7 {{ component.dark ? 'text-wafa-sand' : 'text-wafa-muted' }}">{{ component.signature }}</footer>
+      {% endif %}
+    </blockquote>
+  </div>
+</section>

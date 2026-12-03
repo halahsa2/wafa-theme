@@ -1,10 +1,10 @@
 {
     "name": {
-        "ar": "رائد Twig",
-        "en": "Raed Twig"
+        "ar": "وفاء",
+        "en": "Wafa"
     },
-    "repository": "https://github.com/SallaApp/theme-raed",
-    "author_email": "support@salla.sa",
+    "repository": "https://github.com/halahsa2/wafa-theme",
+    "author_email": "halahsa2@gmail.com",
     "features": [
         "mega-menu",
         "fonts",
@@ -280,9 +280,1044 @@
             "required": false,
             "value": false,
             "selected": false
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_contact_title",
+            "value": "بيانات التواصل · Contact"
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_whatsapp",
+            "label": "رقم الواتساب (بالصيغة الدولية بدون +، مثل 9665XXXXXXXX)",
+            "required": false,
+            "value": ""
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_instagram",
+            "label": "حساب إنستقرام (بدون @)",
+            "required": false,
+            "value": "wafaalbani_"
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_email",
+            "label": "البريد الإلكتروني",
+            "required": false,
+            "value": ""
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_hours",
+            "label": "أوقات الرد",
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 80,
+            "value": {
+                "ar": "[أيام وأوقات الرد]",
+                "en": "[Reply days & hours]"
+            }
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_topbar_title",
+            "value": "الشريط العلوي · Top bar"
+        },
+        {
+            "type": "boolean",
+            "format": "switch",
+            "id": "wafa_topbar_enabled",
+            "label": "إظهار الشريط العلوي",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_topbar_text",
+            "label": "نص الشريط العلوي",
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 160,
+            "value": {
+                "ar": "فساتين السهرة تُفصَّل حسب الطلب · للاستفسار راسلينا على واتساب",
+                "en": "Evening dresses, made to order · WhatsApp us"
+            }
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_colors_title",
+            "value": "الألوان · Colours"
+        },
+        {
+            "type": "string",
+            "format": "color",
+            "id": "wafa_color_bg",
+            "label": "لون الخلفية",
+            "required": false,
+            "value": "#F6F1EC"
+        },
+        {
+            "type": "string",
+            "format": "color",
+            "id": "wafa_color_blush",
+            "label": "لون الأقسام الوردية",
+            "required": false,
+            "value": "#EFE4DB"
+        },
+        {
+            "type": "string",
+            "format": "color",
+            "id": "wafa_color_ink",
+            "label": "لون النص والأزرار",
+            "required": false,
+            "value": "#1C1816"
+        },
+        {
+            "type": "string",
+            "format": "color",
+            "id": "wafa_color_accent",
+            "label": "لون التمييز (العنابي)",
+            "required": false,
+            "value": "#6B2737"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_product_title",
+            "value": "صفحة المنتج · Product page"
+        },
+        {
+            "type": "boolean",
+            "format": "switch",
+            "id": "wafa_product_whatsapp_box",
+            "label": "إظهار صندوق «سؤال عن المقاس؟ راسلينا على واتساب»",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "format": "switch",
+            "id": "wafa_floating_whatsapp",
+            "label": "زر واتساب عائم على الجوال",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "string",
+            "format": "textarea",
+            "id": "wafa_shipping_note",
+            "label": "نص «الشحن والاستبدال» في صفحة المنتج",
+            "multilanguage": true,
+            "required": false,
+            "value": {
+                "ar": "",
+                "en": ""
+            }
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_about_title",
+            "value": "صفحة «عن وفاء» · About page"
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_about_slug",
+            "label": "الرابط المختصر (slug) لصفحة «عن وفاء»",
+            "required": false,
+            "value": "about-us"
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_image",
+            "label": "صورة المصممة",
+            "description": "صورة طولية ~900×1200",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_detail_1",
+            "label": "صورة «التفاصيل أولًا»",
+            "description": "٤:٥",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_detail_2",
+            "label": "صورة «خامات مختارة»",
+            "description": "٤:٥",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_detail_3",
+            "label": "صورة «على ذوقك»",
+            "description": "٤:٥",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_card_1_image",
+            "label": "بطاقة الجلابيات — الصورة",
+            "description": "طولية",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "items",
+            "format": "variable-list",
+            "id": "wafa_about_card_1_url",
+            "label": "بطاقة الجلابيات — الرابط",
+            "source": "custom",
+            "searchable": true,
+            "required": false,
+            "sources": [
+                {
+                    "label": "منتج",
+                    "key": "products",
+                    "value": "products"
+                },
+                {
+                    "label": "تصنيف",
+                    "key": "categories",
+                    "value": "categories"
+                },
+                {
+                    "label": "صفحة تعريفية",
+                    "key": "pages",
+                    "value": "pages"
+                },
+                {
+                    "label": "رابط خارجي",
+                    "key": "custom",
+                    "value": "custom"
+                }
+            ],
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_about_card_1_label",
+            "label": "بطاقة الجلابيات — النص",
+            "required": false,
+            "value": "مجموعة الجلابيات ٢٠٢٦"
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_about_card_2_image",
+            "label": "بطاقة فساتين السهرة — الصورة",
+            "description": "طولية",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "items",
+            "format": "variable-list",
+            "id": "wafa_about_card_2_url",
+            "label": "بطاقة فساتين السهرة — الرابط",
+            "source": "custom",
+            "searchable": true,
+            "required": false,
+            "sources": [
+                {
+                    "label": "منتج",
+                    "key": "products",
+                    "value": "products"
+                },
+                {
+                    "label": "تصنيف",
+                    "key": "categories",
+                    "value": "categories"
+                },
+                {
+                    "label": "صفحة تعريفية",
+                    "key": "pages",
+                    "value": "pages"
+                },
+                {
+                    "label": "رابط خارجي",
+                    "key": "custom",
+                    "value": "custom"
+                }
+            ],
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_about_card_2_label",
+            "label": "بطاقة فساتين السهرة — النص",
+            "required": false,
+            "value": "فساتين السهرة · تفصيل حسب الطلب"
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "wafa_mto_title",
+            "value": "صفحة «تفصيل حسب الطلب» · Made to order"
+        },
+        {
+            "type": "string",
+            "format": "text",
+            "id": "wafa_mto_slug",
+            "label": "الرابط المختصر (slug) لصفحة التفصيل",
+            "required": false,
+            "value": "made-to-order"
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_mto_image_1",
+            "label": "الصورة الأولى في أعلى الصفحة",
+            "description": "طولية",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "string",
+            "format": "image",
+            "id": "wafa_mto_image_2",
+            "label": "الصورة الثانية في أعلى الصفحة",
+            "description": "طولية",
+            "required": false,
+            "value": null
+        },
+        {
+            "type": "collection",
+            "format": "collection",
+            "id": "wafa_mto_looks",
+            "label": "التصاميم اللي تختار منها العميلة",
+            "item_label": "تصميم",
+            "required": false,
+            "minLength": 0,
+            "maxLength": 10,
+            "value": [],
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "image",
+                    "id": "wafa_mto_looks.image",
+                    "label": "الصورة",
+                    "description": "٢:٣ — الرأس والذيل ظاهرين",
+                    "required": false,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "wafa_mto_looks.name_latin",
+                    "label": "الاسم اللاتيني",
+                    "required": false,
+                    "value": ""
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "wafa_mto_looks.name",
+                    "label": "الاسم بالعربي",
+                    "required": false,
+                    "value": ""
+                }
+            ]
         }
     ],
     "components": [
+        {
+            "key": "4cd77aba-2e7c-4497-b9f1-7a1de16021be",
+            "title": {
+                "ar": "الواجهة الرئيسية (صورة عريضة)",
+                "en": "Hero — wide photo"
+            },
+            "icon": "sicon-image",
+            "path": "home.wafa-hero",
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "image",
+                    "id": "image",
+                    "label": "الصورة (سطح المكتب)",
+                    "description": "مقاس مقترح 2400×1000 — العارضة على اليسار ومساحة فارغة يمين للنص",
+                    "required": true,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "image",
+                    "id": "image_mobile",
+                    "label": "الصورة (الجوال)",
+                    "description": "مقاس مقترح 900×1400 — صورة طولية",
+                    "required": true,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "eyebrow",
+                    "label": "السطر الصغير فوق العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "Evening Dresses · Made to Order",
+                        "en": "Evening Dresses · Made to Order"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "required": true,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "على ذوقك، من أول تفصيلة",
+                        "en": "Your taste, from the very first detail"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "textarea",
+                    "id": "description",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 300,
+                    "value": {
+                        "ar": "يمكن لون من زمان ودّك تلبسينه، أو قصّة كل مرة ترجعين لها.",
+                        "en": "Perhaps a colour you have always wanted to wear…"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "primary_label",
+                    "label": "نص الزر الأساسي",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40,
+                    "value": {
+                        "ar": "ابدئي تصميم فستانك",
+                        "en": "Begin your dress"
+                    }
+                },
+                {
+                    "type": "items",
+                    "format": "variable-list",
+                    "id": "primary_url",
+                    "label": "رابط الزر الأساسي",
+                    "source": "custom",
+                    "searchable": true,
+                    "required": false,
+                    "sources": [
+                        {
+                            "label": "منتج",
+                            "key": "products",
+                            "value": "products"
+                        },
+                        {
+                            "label": "تصنيف",
+                            "key": "categories",
+                            "value": "categories"
+                        },
+                        {
+                            "label": "صفحة تعريفية",
+                            "key": "pages",
+                            "value": "pages"
+                        },
+                        {
+                            "label": "رابط خارجي",
+                            "key": "custom",
+                            "value": "custom"
+                        }
+                    ],
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "secondary_label",
+                    "label": "نص الزر الثانوي",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40,
+                    "value": {
+                        "ar": "تسوّقي مجموعة الجلابيات",
+                        "en": "Shop the Jalabiya Edit"
+                    }
+                },
+                {
+                    "type": "items",
+                    "format": "variable-list",
+                    "id": "secondary_url",
+                    "label": "رابط الزر الثانوي",
+                    "source": "custom",
+                    "searchable": true,
+                    "required": false,
+                    "sources": [
+                        {
+                            "label": "منتج",
+                            "key": "products",
+                            "value": "products"
+                        },
+                        {
+                            "label": "تصنيف",
+                            "key": "categories",
+                            "value": "categories"
+                        },
+                        {
+                            "label": "صفحة تعريفية",
+                            "key": "pages",
+                            "value": "pages"
+                        },
+                        {
+                            "label": "رابط خارجي",
+                            "key": "custom",
+                            "value": "custom"
+                        }
+                    ],
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "caption",
+                    "label": "اسم الفستان في الصورة",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "L'Éclat · ليكلا",
+                        "en": "L'Éclat · Evening gown"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "ae64d084-73d1-4859-a653-19ec22593f03",
+            "title": {
+                "ar": "صف منتجات من تصنيف",
+                "en": "Products row from a category"
+            },
+            "icon": "sicon-list",
+            "path": "home.wafa-products-row",
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title_latin",
+                    "label": "العنوان اللاتيني المائل",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "The Jalabiya Edit",
+                        "en": "The Jalabiya Edit"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "مجموعة الجلابيات ٢٠٢٦",
+                        "en": "Collection 2026"
+                    }
+                },
+                {
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "id": "category",
+                    "label": "التصنيف",
+                    "source": "categories",
+                    "searchable": true,
+                    "required": true,
+                    "value": [],
+                    "selected": [],
+                    "options": [],
+                    "multichoice": false
+                },
+                {
+                    "type": "number",
+                    "format": "integer",
+                    "id": "limit",
+                    "label": "عدد المنتجات",
+                    "required": false,
+                    "minimum": 2,
+                    "maximum": 12,
+                    "value": 4
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "link_label",
+                    "label": "نص رابط «عرض الكل»",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40,
+                    "value": {
+                        "ar": "عرض المجموعة كاملة",
+                        "en": "View the full edit"
+                    }
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "id": "blush_background",
+                    "label": "خلفية وردية",
+                    "required": false,
+                    "value": false,
+                    "selected": false
+                }
+            ]
+        },
+        {
+            "key": "cd1d6074-07bf-48ea-b5e4-44b2b488a7c0",
+            "title": {
+                "ar": "فساتين السهرة (إطلالات)",
+                "en": "Evening looks"
+            },
+            "icon": "sicon-star",
+            "path": "home.wafa-evening-looks",
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title_latin",
+                    "label": "العنوان اللاتيني المائل",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "Evening Dresses",
+                        "en": "Evening Dresses"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "فساتين السهرة · تفصيل حسب الطلب",
+                        "en": "Made to order, to your measurements"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "textarea",
+                    "id": "description",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 300,
+                    "value": {
+                        "ar": "تصفّحي تصاميمنا وشوفي وش يلفت نظرك…",
+                        "en": "Browse our designs and notice what catches your eye…"
+                    }
+                },
+                {
+                    "type": "collection",
+                    "format": "collection",
+                    "id": "looks",
+                    "label": "الإطلالات",
+                    "item_label": "إطلالة",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 8,
+                    "value": [],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "format": "image",
+                            "id": "looks.image",
+                            "label": "الصورة",
+                            "description": "مقاس مقترح 640×960 (٢:٣) — تأكدي من ظهور الرأس والذيل",
+                            "required": true,
+                            "value": null
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "id": "looks.name_latin",
+                            "label": "الاسم اللاتيني",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 40,
+                            "value": {
+                                "ar": "Mademoiselle",
+                                "en": "Mademoiselle"
+                            }
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "id": "looks.name",
+                            "label": "الاسم",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 40,
+                            "value": {
+                                "ar": "مادموزيل",
+                                "en": "Sky blue"
+                            }
+                        },
+                        {
+                            "type": "items",
+                            "format": "variable-list",
+                            "id": "looks.url",
+                            "label": "الرابط",
+                            "source": "custom",
+                            "searchable": true,
+                            "required": false,
+                            "sources": [
+                                {
+                                    "label": "منتج",
+                                    "key": "products",
+                                    "value": "products"
+                                },
+                                {
+                                    "label": "تصنيف",
+                                    "key": "categories",
+                                    "value": "categories"
+                                },
+                                {
+                                    "label": "صفحة تعريفية",
+                                    "key": "pages",
+                                    "value": "pages"
+                                },
+                                {
+                                    "label": "رابط خارجي",
+                                    "key": "custom",
+                                    "value": "custom"
+                                }
+                            ],
+                            "value": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "39fe7fd3-c467-4f7b-a5c4-08b8c2341dda",
+            "title": {
+                "ar": "خطوات التفصيل",
+                "en": "Made-to-order steps"
+            },
+            "icon": "sicon-format-list-numbers",
+            "path": "home.wafa-steps",
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "image",
+                    "id": "image",
+                    "label": "الصورة الجانبية",
+                    "description": "مقاس مقترح 900×1100",
+                    "required": true,
+                    "value": null
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "كيف نبدأ تصميم فستانك؟",
+                        "en": "How we begin your dress"
+                    }
+                },
+                {
+                    "type": "collection",
+                    "format": "collection",
+                    "id": "steps",
+                    "label": "الخطوات",
+                    "item_label": "خطوة",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 5,
+                    "value": [],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "id": "steps.title",
+                            "label": "عنوان الخطوة",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 40,
+                            "value": {
+                                "ar": "المناسبة",
+                                "en": "The occasion"
+                            }
+                        },
+                        {
+                            "type": "string",
+                            "format": "textarea",
+                            "id": "steps.text",
+                            "label": "وصف الخطوة",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 200,
+                            "value": {
+                                "ar": "شاركينا نوع المناسبة وتاريخها وأي صور ألهمتك.",
+                                "en": "Share the occasion, its date and any inspiration."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "cta_label",
+                    "label": "نص الزر",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 50,
+                    "value": {
+                        "ar": "عندك مناسبة قريبة؟ ابدئي الطلب",
+                        "en": "An occasion coming up? Start here"
+                    }
+                },
+                {
+                    "type": "items",
+                    "format": "variable-list",
+                    "id": "cta_url",
+                    "label": "رابط الزر",
+                    "source": "custom",
+                    "searchable": true,
+                    "required": false,
+                    "sources": [
+                        {
+                            "label": "منتج",
+                            "key": "products",
+                            "value": "products"
+                        },
+                        {
+                            "label": "تصنيف",
+                            "key": "categories",
+                            "value": "categories"
+                        },
+                        {
+                            "label": "صفحة تعريفية",
+                            "key": "pages",
+                            "value": "pages"
+                        },
+                        {
+                            "label": "رابط خارجي",
+                            "key": "custom",
+                            "value": "custom"
+                        }
+                    ],
+                    "value": null
+                }
+            ]
+        },
+        {
+            "key": "551f20fe-7779-4dd0-99c5-caf32d83c9e6",
+            "title": {
+                "ar": "التفاصيل من كل زاوية",
+                "en": "Details from every angle"
+            },
+            "icon": "sicon-zoom-in",
+            "path": "home.wafa-details",
+            "fields": [
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title_latin",
+                    "label": "العنوان اللاتيني المائل",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "The Details",
+                        "en": "The Details"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80,
+                    "value": {
+                        "ar": "التفاصيل من كل زاوية",
+                        "en": "Every angle"
+                    }
+                },
+                {
+                    "type": "collection",
+                    "format": "collection",
+                    "id": "details",
+                    "label": "الصور",
+                    "item_label": "تفصيلة",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 4,
+                    "value": [],
+                    "fields": [
+                        {
+                            "type": "string",
+                            "format": "image",
+                            "id": "details.image",
+                            "label": "الصورة",
+                            "description": "مقاس مقترح 800×1000 (٤:٥)",
+                            "required": true,
+                            "value": null
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "id": "details.caption",
+                            "label": "الوصف",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 60,
+                            "value": {
+                                "ar": "حبال ملتفّة على الصدر",
+                                "en": "Draped cords"
+                            }
+                        },
+                        {
+                            "type": "string",
+                            "format": "text",
+                            "id": "details.product",
+                            "label": "اسم المنتج",
+                            "multilanguage": true,
+                            "required": false,
+                            "maxLength": 40,
+                            "value": {
+                                "ar": "موج · W001",
+                                "en": "Mawj · W001"
+                            }
+                        },
+                        {
+                            "type": "items",
+                            "format": "variable-list",
+                            "id": "details.url",
+                            "label": "الرابط",
+                            "source": "custom",
+                            "searchable": true,
+                            "required": false,
+                            "sources": [
+                                {
+                                    "label": "منتج",
+                                    "key": "products",
+                                    "value": "products"
+                                },
+                                {
+                                    "label": "تصنيف",
+                                    "key": "categories",
+                                    "value": "categories"
+                                },
+                                {
+                                    "label": "صفحة تعريفية",
+                                    "key": "pages",
+                                    "value": "pages"
+                                },
+                                {
+                                    "label": "رابط خارجي",
+                                    "key": "custom",
+                                    "value": "custom"
+                                }
+                            ],
+                            "value": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "4914df91-cea4-44ea-8bf3-c65128356788",
+            "title": {
+                "ar": "اقتباس العلامة",
+                "en": "Brand quote"
+            },
+            "icon": "sicon-quote",
+            "path": "home.wafa-quote",
+            "fields": [
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "id": "show_logo",
+                    "label": "إظهار الشعار",
+                    "required": false,
+                    "value": true,
+                    "selected": true
+                },
+                {
+                    "type": "string",
+                    "format": "textarea",
+                    "id": "quote",
+                    "label": "النص",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 240,
+                    "value": {
+                        "ar": "وش أول تفصيلة تخطر ببالك؟ أحيانًا هذي كل البداية اللي نحتاجها.",
+                        "en": "What is the first detail that comes to mind?"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "text",
+                    "id": "signature",
+                    "label": "التوقيع",
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "Wafa Albani · وفاء الباني",
+                        "en": "Wafa Albani"
+                    }
+                },
+                {
+                    "type": "boolean",
+                    "format": "switch",
+                    "id": "dark",
+                    "label": "خلفية داكنة",
+                    "required": false,
+                    "value": false,
+                    "selected": false
+                }
+            ]
+        },
         {
             "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
             "title": {
@@ -1142,7 +2177,7 @@
     ],
     "support_url": "https://salla.com/",
     "description": {
-        "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-        "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+        "ar": "ثيم متجر وفاء الباني",
+        "en": "Wafa by Wafa Albani store theme"
     }
 }

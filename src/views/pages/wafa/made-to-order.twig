@@ -1,0 +1,134 @@
+{#
+Made-to-order page (تفصيل حسب الطلب). Included by pages/page-single.twig when
+the page slug matches wafa_mto_slug.
+
+Salla has no built-in form for custom requests, so the form sends everything
+to Wafa on WhatsApp: on submit, a ready message is built from the fields and
+opened in WhatsApp. The customer can attach inspiration photos in that chat.
+Nothing is stored on the site.
+
+Editable without code:
+- Hero photos: wafa_mto_image_1, wafa_mto_image_2
+- Looks to choose from: wafa_mto_looks (image, name_latin, name)
+- Intro text under the title: the page content in the dashboard (optional)
+- All other copy: locales (wafa.mto_*)
+#}
+{% set s = theme.settings %}
+{% set wa = s.get('wafa_whatsapp') %}
+{% set looks = s.get('wafa_mto_looks', []) %}
+
+{# Hero #}
+<section class="flex flex-wrap bg-wafa-blush">
+  <div class="flex flex-[1_1_440px] flex-col justify-center gap-5 px-5 py-16 md:px-wafa-gutter md:py-20">
+    <nav class="breadcrumbs wafa-breadcrumbs text-[13px] text-wafa-muted"><salla-breadcrumb></salla-breadcrumb></nav>
+    <p class="wafa-label text-wafa-muted" lang="en">Evening Dresses · Made to Order</p>
+    <h1 class="wafa-display text-[clamp(34px,4vw,56px)] leading-[1.4]">{{ trans('wafa.mto_title') }}</h1>
+    <div class="max-w-[480px] text-base leading-[1.95] text-wafa-body">
+      {% if page.content %}{{ page.content|raw }}{% else %}{{ trans('wafa.mto_lead') }}{% endif %}
+    </div>
+  </div>
+  {% if s.get('wafa_mto_image_1') %}
+    <div class="grid h-[420px] flex-[0_1_620px] grid-cols-2 md:h-[560px]">
+      <img src="{{ s.get('wafa_mto_image_1') }}" alt="" class="h-full w-full object-cover">
+      {% if s.get('wafa_mto_image_2') %}<img src="{{ s.get('wafa_mto_image_2') }}" alt="" class="h-full w-full object-cover">{% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<form id="wafa-mto-form" class="wafa-container flex flex-wrap items-start gap-14 py-20 md:py-24"
+      data-wa="{{ wa }}" data-intro="{{ trans('wafa.mto_msg_intro')|e('html_attr') }}" novalidate>
+  <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-14">
+
+    {# Step 1: looks #}
+    {% if looks|length %}
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-6">
+          <span class="wafa-label block text-wafa-muted">{{ trans('wafa.mto_step') }} 1 {{ trans('wafa.mto_of') }} 3</span>
+          <span class="wafa-display mt-2.5 block text-[30px]">{{ trans('wafa.mto_pick_title') }}</span>
+          <span class="mt-2 block max-w-[480px] text-[15px] leading-[1.9] text-wafa-body">{{ trans('wafa.mto_pick_text') }}</span>
+        </legend>
+        <div class="wafa-mto-looks grid gap-3.5" style="grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);overflow-x:auto">
+          {% for look in looks %}
+            <label class="wafa-mto-look cursor-pointer">
+              <input type="checkbox" name="looks" value="{{ look.name_latin }}" class="peer sr-only">
+              <span class="block border border-transparent p-1.5 peer-checked:border-wafa-ink peer-checked:bg-wafa-blush peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-wafa-ink">
+                <span class="block aspect-wafa-look overflow-hidden"><img src="{{ look.image }}" alt="" class="h-full w-full object-cover object-top" loading="lazy"></span>
+                <span class="flex items-baseline justify-between gap-2 px-1 pt-3"><span class="wafa-latin-title text-[22px]" lang="fr">{{ look.name_latin }}</span><span class="text-sm text-wafa-body">{{ look.name }}</span></span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% endif %}
+
+    {# Step 2: occasion & design #}
+    <fieldset class="m-0 grid grid-cols-1 gap-5 border-0 p-0 sm:grid-cols-2">
+      <legend class="mb-5">
+        <span class="wafa-label block text-wafa-muted">{{ trans('wafa.mto_step') }} {{ looks|length ? 2 : 1 }} {{ trans('wafa.mto_of') }} {{ looks|length ? 3 : 2 }}</span>
+        <span class="wafa-display mt-2.5 block text-[30px]">{{ trans('wafa.mto_occasion_title') }}</span>
+      </legend>
+      <label class="wafa-field">{{ trans('wafa.mto_occasion') }}
+        <select name="occasion" class="wafa-input">{% for o in trans('wafa.mto_occasions')|split('|') %}<option>{{ o }}</option>{% endfor %}</select>
+      </label>
+      <label class="wafa-field">{{ trans('wafa.mto_date') }}<input type="date" name="date" class="wafa-input"></label>
+      <label class="wafa-field">{{ trans('wafa.mto_color') }}<input type="text" name="color" class="wafa-input"></label>
+      <label class="wafa-field">{{ trans('wafa.mto_length') }}
+        <select name="length" class="wafa-input">{% for o in trans('wafa.mto_lengths')|split('|') %}<option>{{ o }}</option>{% endfor %}</select>
+      </label>
+      <label class="wafa-field sm:col-span-2">{{ trans('wafa.mto_idea') }}
+        <textarea name="idea" rows="4" class="wafa-input" placeholder="{{ trans('wafa.mto_idea_ph')|e('html_attr') }}"></textarea>
+      </label>
+    </fieldset>
+
+    {# Step 3: contact #}
+    <fieldset class="m-0 grid grid-cols-1 gap-5 border-0 p-0 sm:grid-cols-2">
+      <legend class="mb-5">
+        <span class="wafa-label block text-wafa-muted">{{ trans('wafa.mto_step') }} {{ looks|length ? 3 : 2 }} {{ trans('wafa.mto_of') }} {{ looks|length ? 3 : 2 }}</span>
+        <span class="wafa-display mt-2.5 block text-[30px]">{{ trans('wafa.mto_contact_title') }}</span>
+      </legend>
+      <label class="wafa-field">{{ trans('wafa.mto_name') }}<input type="text" name="name" autocomplete="name" required class="wafa-input"></label>
+      <label class="wafa-field">{{ trans('wafa.mto_city') }}<input type="text" name="city" autocomplete="address-level2" class="wafa-input"></label>
+    </fieldset>
+
+    <div class="flex flex-col items-start gap-3">
+      <button type="submit" class="wafa-btn !px-11 !py-[18px] text-base" {{ wa ? '' : 'disabled' }}>
+        {% include 'components.wafa.icon' with {name: 'whatsapp', size: 20} %}{{ trans('wafa.mto_submit') }}
+      </button>
+      <p class="max-w-[520px] text-[13px] leading-[1.8] text-wafa-muted">{{ trans('wafa.mto_submit_note') }}</p>
+    </div>
+  </div>
+
+  {# Side panel #}
+  <aside class="flex flex-[1_1_300px] flex-col gap-5 bg-wafa-blush p-8 lg:sticky lg:top-28">
+    <p class="wafa-latin-title text-[28px]" lang="en">What happens next</p>
+    <ol class="flex list-decimal flex-col gap-4 ps-5 text-[15px] leading-[1.85] text-wafa-body">
+      <li>{{ trans('wafa.mto_next_1') }}</li>
+      <li>{{ trans('wafa.mto_next_2') }}</li>
+      <li>{{ trans('wafa.mto_next_3') }}</li>
+    </ol>
+    <div class="border-t border-[#D6C7BA] pt-5">
+      {% include 'components.wafa.contact-links' with {variant: 'inline'} %}
+    </div>
+  </aside>
+</form>
+
+<script>
+  (function () {
+    var form = document.getElementById('wafa-mto-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.elements.name;
+      if (!name.value.trim()) { name.focus(); name.reportValidity && name.reportValidity(); return; }
+      var looks = Array.prototype.map.call(form.querySelectorAll('input[name="looks"]:checked'), function (i) { return i.value; });
+      var labelOf = function (el) { return (el.closest('label') || {}).firstChild ? el.closest('label').firstChild.textContent.trim() : el.name; };
+      var lines = [form.dataset.intro, ''];
+      if (looks.length) lines.push('• ' + {{ trans('wafa.mto_selected')|json_encode|raw }} + ': ' + looks.join('، '));
+      ['occasion', 'date', 'color', 'length', 'idea', 'name', 'city'].forEach(function (key) {
+        var el = form.elements[key];
+        if (el && el.value.trim()) lines.push('• ' + labelOf(el) + ': ' + el.value.trim());
+      });
+      window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    });
+  })();
+</script>

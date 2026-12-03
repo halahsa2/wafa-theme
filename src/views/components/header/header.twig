@@ -1,86 +1,49 @@
 {#
-| Variable         | Type    | Description                     |
-|------------------|---------|---------------------------------|
-| cart             | object  |                                 |
-| cart.items_count | int     |                                 |
-| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+Wafa header — replaces Raed's components/header/header.twig.
+Rendered by the master layout with {% component 'header.header' %}.
+
+Layout (desktop): [main menu] — [centred logo] — [language · search · account · wishlist · cart]
+In RTL the menu sits on the right, in LTR on the left (flex follows dir).
+On mobile, Raed's <custom-main-menu> shows its own drawer trigger.
+
+| Variable            | Description                                  |
+|---------------------|----------------------------------------------|
+| store.logo, .name   | Logo and store name                          |
+| store.settings.*    | is_multilingual / currencies_enabled         |
 #}
-{% set important_links = theme.settings.get('important_links') %}
-<header data-testid="store-header" class="store-header">
-  {# Bullet Delivery tag — mobile: own full-width row above the top nav
-     (Figma "Mobile version"). Desktop keeps the inline pill below, next to
-     scopes. Both instances self-gate on the same backend flag; `lg:hidden`
-     matches the mobile/desktop split already used for the menu toggle below. #}
-  <div class="lg:hidden">
-    <salla-bullet-delivery-tag></salla-bullet-delivery-tag>
-  </div>
+{% include 'components.wafa.topbar' %}
 
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
-      <div class="flex-1 flex items-center gap-2">
-          {# Footer Menu #}
-          {% if important_links %}
-            <salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>
-          {% endif %}
+<header class="store-header wafa-header relative z-30 bg-wafa-bg {{ theme.settings.get('header_is_sticky', true) ? 'sticky top-0' : '' }}">
+  {% if is_page('index') %}<h1 class="sr-only">{{ store.name }}</h1>{% endif %}
 
-          {# Language & Currency Component #}
-          <div class="header-buttons">
-              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
-              {% endif %}
-          </div>
+  <div id="mainnav" class="main-nav-container wafa-container grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-3 md:py-[22px]">
+    <nav class="wafa-header__nav flex min-w-0 items-center text-[15px]" aria-label="{{ trans('wafa.nav_toggle') }}">
+      <a class="mburger mburger--collapse wafa-icon-btn lg:hidden" href="#mobile-menu" aria-label="{{ trans('wafa.nav_toggle') }}">
+        {% include 'components.wafa.icon' with {name: 'menu', size: 22} %}
+      </a>
+      <custom-main-menu></custom-main-menu>
+    </nav>
 
-          {# Bullet Delivery tag — desktop only; mobile instance is above the top nav #}
-          <div class="hidden lg:block">
-            <salla-bullet-delivery-tag></salla-bullet-delivery-tag>
-          </div>
+    <a href="{{ store.url }}" class="block" aria-label="{{ store.name }}">
+      <img src="{{ store.logo|cdn(300) }}" alt="{{ store.name }}" class="h-10 w-auto md:h-[58px]" width="160" height="58">
+    </a>
 
-          {# Scopes | Branches #}
-          {% if store.scope %}
-              <button class="btn--rounded-gray"
-                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
-              </button>
-          {% endif %}
+    <div class="flex items-center justify-end gap-0.5 md:gap-1.5">
+      {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+        <salla-localization-modal show-trigger class="wafa-header__locale hidden md:block"></salla-localization-modal>
+      {% endif %}
 
-          {# Search bar #}
-          <div class="header-search flex-1">
-            <salla-search data-testid="store-header-search" inline oval height="36"></salla-search>
-          </div>
-      </div>
+      <salla-search class="wafa-header__search hidden md:block" oval></salla-search>
 
-      <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
+      <salla-user-menu class="wafa-header__user hidden md:block" avatar-only show-header show-trigger></salla-user-menu>
+
+      <a href="{{ link('wishlist') }}" class="wafa-icon-btn hidden md:flex" aria-label="{{ trans('wafa.wishlist') }}">
+        {% include 'components.wafa.icon' with {name: 'heart', size: 20} %}
+      </a>
+
+      <salla-cart-summary class="wafa-header__cart" aria-label="{{ trans('wafa.cart') }}">
+        <span slot="icon" class="wafa-icon-btn">{% include 'components.wafa.icon' with {name: 'bag', size: 20} %}</span>
+      </salla-cart-summary>
     </div>
-  </div>
-
-  {# Main Nav #}
-  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
-      <div class="inner bg-inherit w-full">
-          <div class="container">
-              <div class="flex items-stretch justify-between relative">
-                  <div class="flex items-center">
-                      <a data-testid="store-header-mobile-toggle" class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
-                        <i class="sicon-menu text-primary text-2xl"></i>
-                      </a>
-                      <a data-testid="store-header-logo" class="navbar-brand" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
-                          {% if is_page('index') %}
-                            <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                            <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
-                      </a>
-                      <custom-main-menu></custom-main-menu>
-                  </div>
-                  <div class="flex items-center justify-end my-2.5">
-                      <salla-user-menu data-testid="store-header-user-menu" avatar-only show-header show-trigger></salla-user-menu>
-                      <salla-cart-summary data-testid="store-header-cart" class="ml-4 rtl:ml-[unset] rtl:mr-4">
-                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
-                      </salla-cart-summary>
-                  </div>
-              </div>
-          </div>
-      </div>
   </div>
 </header>

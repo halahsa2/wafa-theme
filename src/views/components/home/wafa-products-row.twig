@@ -1,0 +1,45 @@
+{#
+| Variable                    | Type    | Description                                   |
+|-----------------------------|---------|-----------------------------------------------|
+| component.title_latin       | string  | Italic Latin title, e.g. "The Jalabiya Edit"  |
+| component.title             | string  | Arabic / English section title                |
+| component.category          | mixed   | Selected category (object with id, or the id) |
+| component.limit             | int     | Number of products to show (default 4)        |
+| component.link_label        | string  | "View all" link text                          |
+| component.blush_background  | bool    | Blush background instead of ivory             |
+| position                    | int     | Sort index of this component on the page      |
+
+Products come live from Salla through the <salla-products-list> web component,
+so names, prices, stock and "sold out" always match the dashboard.
+Card styling lives in wafa.css (.wafa-products).
+#}
+{% set cat = component.category %}
+{% if cat is iterable and cat.id is not defined %}{% set cat = cat|first %}{% endif %}
+{% set category_id = cat.id is defined ? cat.id : cat %}
+{% set category_url = cat.url is defined ? cat.url : '' %}
+
+<section class="wafa-section {{ component.blush_background ? 'bg-wafa-blush' : '' }}" aria-labelledby="wafa-products-title-{{ position }}">
+  <div class="wafa-container">
+    <header class="wafa-section-head">
+      <div>
+        {% if component.title_latin %}
+          <p class="wafa-latin-title text-wafa-latin-h2" lang="en">{{ component.title_latin }}</p>
+        {% endif %}
+        <h2 id="wafa-products-title-{{ position }}" class="wafa-display mt-2.5 text-wafa-h2">{{ component.title }}</h2>
+      </div>
+      {% if component.link_label and category_url %}
+        <a href="{{ category_url }}" class="wafa-link">{{ component.link_label }}</a>
+      {% endif %}
+    </header>
+
+    {% if category_id %}
+      <div class="wafa-products">
+        <salla-products-list
+          source="categories"
+          source-value="[{{ category_id }}]"
+          limit="{{ component.limit|default(4) }}">
+        </salla-products-list>
+      </div>
+    {% endif %}
+  </div>
+</section>

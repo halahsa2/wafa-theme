@@ -141,3 +141,11 @@ module.exports = {
       require('@tailwindcss/line-clamp'),
     ],
 }
+
+
+// Wafa design tokens (see tailwind.wafa.js)
+const wafa = require('./tailwind.wafa.js');
+const wafaExtend = module.exports.theme.extend;
+for (const key of Object.keys(wafa)) {
+    wafaExtend[key] = Object.assign({}, wafaExtend[key] || {}, wafa[key]);
+}

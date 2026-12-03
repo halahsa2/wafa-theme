@@ -1,38 +1,103 @@
 {
-  "blocks": {
-    "header": {
-      "cart": "Cart"
+    "blocks": {
+        "header": {
+            "cart": "Cart"
+        },
+        "appBanner": {
+            "download_now": "download now"
+        }
     },
-    "appBanner": {
-      "download_now": "download now"
+    "pages": {
+        "cart": {
+            "cart_options": "Cart Options"
+        },
+        "products": {
+            "barcode": "Barcode"
+        },
+        "order": {
+            "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
+            "edit_period_ended": "The period to edit the review has ended",
+            "delete_period_ended": "The period to delete the review has ended",
+            "days_since_added": "days since it was added",
+            "option_name": "Option name",
+            "option_content": "Content"
+        },
+        "thank_you": {
+            "view_invoice": "View invoice",
+            "contact_us": "Got a question? We are happy to hear from you",
+            "cashback": "Cashback",
+            "loyalty_points": "Loyalty points",
+            "gifts_title": "Gifts you cannot miss 🎉",
+            "order_received": "Thank you for shopping with us. We are working on your order."
+        }
+    },
+    "common": {
+        "bank_offer_sub_title_multiple": "Pay for your purchases via one of the following bank cards and get the specified discount",
+        "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount"
+    },
+    "wafa": {
+        "nav_toggle": "Menu",
+        "search": "Search",
+        "wishlist": "Wishlist",
+        "cart": "Bag",
+        "contact_title": "Contact",
+        "shop_title": "Shop",
+        "help_title": "Help",
+        "footer_about": "Jalabiyas and evening dresses with considered details, designed and tailored to your taste.",
+        "rights": "All rights reserved.",
+        "whatsapp_cta": "Message us on WhatsApp",
+        "whatsapp_us": "WhatsApp us",
+        "size_question": "A question about size or length?",
+        "reply_on_whatsapp": "We reply on WhatsApp",
+        "size_question_msg": "Size question",
+        "items": "pieces",
+        "filter": "Filter",
+        "sort_by": "Sort by",
+        "price_incl_vat": "Including VAT",
+        "color": "Colour",
+        "size": "Size",
+        "size_guide": "Size guide",
+        "details": "Details",
+        "shipping_returns": "Shipping & exchanges",
+        "you_may_like": "You may also like",
+        "about_eyebrow": "The Designer",
+        "about_title": "Every dress begins with a detail",
+        "about_lead": "Jalabiyas and evening dresses, designed with care and tailored to your taste, from the first idea to the last stitch.",
+        "about_quote": "Perhaps a colour you have always wanted to wear, or a silhouette you keep coming back to.\nWe listen, then choose the fabric, cut and details with you\nuntil your dress takes shape.",
+        "approach_title": "Our approach",
+        "approach_1_title": "Details first",
+        "approach_1_text": "A neckline, the movement of fabric, a small embroidery. The detail gives a dress its character, so we give it time.",
+        "approach_2_title": "Chosen fabrics",
+        "approach_2_text": "Velvet, crepe, printed silk and plissé, chosen for the cut, the occasion and the way the dress moves.",
+        "approach_3_title": "To your taste",
+        "approach_3_text": "For evening dresses we design with you: we listen, discuss the cut and colour, and tailor to your measurements.",
+        "contact_band_title": "We would love to hear from you",
+        "contact_band_text": "A question about size, or an idea for your occasion dress: message us and we will reply.",
+        "mto_title": "An occasion coming up? Let us start from your idea.",
+        "mto_lead": "What is the first detail that comes to mind? A colour you have always wanted, or a silhouette you keep returning to.",
+        "mto_step": "Step",
+        "mto_of": "of",
+        "mto_pick_title": "What catches your eye?",
+        "mto_pick_text": "Choose the designs closest to your taste, even if you love just one detail.",
+        "mto_selected": "Selected designs",
+        "mto_occasion_title": "The occasion and design",
+        "mto_occasion": "Occasion",
+        "mto_occasions": "Wedding|Engagement|Graduation|Eid|Other",
+        "mto_date": "Date of the occasion",
+        "mto_color": "The colour you imagine",
+        "mto_length": "Preferred length",
+        "mto_lengths": "Floor length|With a train|Not decided",
+        "mto_idea": "Tell us your idea",
+        "mto_idea_ph": "Neckline, sleeves, fabric, or any detail in mind",
+        "mto_contact_title": "Your details",
+        "mto_name": "Name",
+        "mto_city": "City",
+        "mto_submit": "Send request on WhatsApp",
+        "mto_submit_note": "WhatsApp opens with a ready message containing all the details. You can attach inspiration photos in the same chat.",
+        "mto_next_title": "What happens next",
+        "mto_next_1": "We review your request and contact you to discuss the cut, colour and fabric.",
+        "mto_next_2": "We arrange a time for your measurements.",
+        "mto_next_3": "We agree on the details and the date before we begin.",
+        "mto_msg_intro": "Hello, I would like to order a made-to-order evening dress"
     }
-  },
-  "pages": {
-    "cart": {
-      "cart_options": "Cart Options"
-    },
-    "products": {
-      "barcode": "Barcode"
-    },
-    "order": {
-      "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
-      "edit_period_ended": "The period to edit the review has ended",
-      "delete_period_ended": "The period to delete the review has ended",
-      "days_since_added": "days since it was added",
-      "option_name": "Option name",
-      "option_content": "Content"
-    },
-    "thank_you": {
-      "view_invoice": "View invoice",
-      "contact_us": "Got a question? We are happy to hear from you",
-      "cashback": "Cashback",
-      "loyalty_points": "Loyalty points",
-      "gifts_title": "Gifts you cannot miss 🎉",
-      "order_received": "Thank you for shopping with us. We are working on your order."
-    }
-  },
-  "common": {
-    "bank_offer_sub_title_multiple": "Pay for your purchases via one of the following bank cards and get the specified discount",
-    "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount"
-  }
 }

@@ -1,0 +1,173 @@
+/*
+ * Wafa — shared component styles.
+ * Import after Raed's main stylesheet (e.g. at the end of src/assets/styles/app.scss
+ * or main.css):  @import './wafa.css';
+ * Uses the tokens from tailwind.wafa.js (bg-wafa-*, font-wafa-*, text-wafa-*).
+ */
+
+@layer base {
+  body { @apply bg-wafa-bg text-wafa-ink font-wafa-ar; }
+  html[dir="ltr"] body { @apply font-wafa-latin; }
+}
+
+@layer components {
+  /* Layout */
+  .wafa-container { @apply mx-auto w-full max-w-[1440px] px-5 md:px-wafa-gutter; }
+  .wafa-section   { @apply py-16 md:py-wafa-section; }
+  .wafa-section-head { @apply mb-10 flex flex-wrap items-end justify-between gap-4; }
+
+  /* Type */
+  .wafa-display { @apply font-wafa-ar-display font-medium; }
+  html[dir="ltr"] .wafa-display { @apply font-wafa-latin-display; }
+  .wafa-latin-title { @apply font-wafa-latin-display italic font-normal leading-none; }
+  .wafa-label { @apply font-wafa-latin text-wafa-label uppercase; }
+  .wafa-link { @apply border-b border-wafa-ink pb-1 text-[15px] transition-colors hover:text-wafa-accent hover:border-wafa-accent; }
+
+  /* Buttons: square corners, ink fill, wine on hover */
+  .wafa-btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-wafa border border-wafa-ink
+           bg-wafa-ink px-8 py-4 text-[15px] text-wafa-bg transition-colors
+           hover:border-wafa-accent hover:bg-wafa-accent hover:text-white
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wafa-ink;
+  }
+  .wafa-btn--ghost { @apply bg-transparent text-wafa-ink hover:bg-wafa-ink hover:border-wafa-ink hover:text-wafa-bg; }
+
+  /* Image zoom on hover for any card */
+  .wafa-card img { @apply transition-transform duration-700 ease-out; }
+  .wafa-card:hover img { @apply scale-[1.03]; }
+
+  /* Hero: full width, directly under the header */
+  .wafa-hero { height: clamp(480px, 44vw, 660px); }
+  .wafa-hero__img { object-position: left center; }
+  .wafa-hero__content {
+    @apply absolute inset-y-0 flex flex-col justify-center gap-6 text-wafa-ink;
+    right: clamp(24px, 6vw, 110px);
+    width: min(46%, 540px);
+  }
+  @media (max-width: 767px) {
+    .wafa-hero { height: 600px; }
+    .wafa-hero__img { object-position: center; }
+    .wafa-hero__content {
+      @apply inset-x-0 bottom-0 top-auto gap-3.5 px-[22px] pb-[26px] pt-7;
+      right: 0; width: 100%;
+      background: linear-gradient(to top, rgba(246,241,236,.97) 62%, rgba(246,241,236,0));
+    }
+  }
+
+  /* Evening looks: 5 across on desktop, swipe on mobile */
+  .wafa-looks {
+    @apply grid gap-3.5 overflow-x-auto px-5 md:px-wafa-gutter;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr);
+    scroll-snap-type: x mandatory;
+  }
+  .wafa-looks > li { scroll-snap-align: start; }
+}
+
+/*
+ * Product cards inside <salla-products-list>.
+ * The list renders <salla-product-card> elements. These rules restyle the
+ * default card toward the design: square corners, no shadow, 3:4 photo,
+ * name in the Arabic serif, outline button. Inspect the rendered card in
+ * your demo store and adjust the selectors if Salla's markup differs.
+ */
+.wafa-products salla-products-list,
+.wafa-products .s-products-list-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 20px;
+}
+.wafa-products salla-product-card {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.wafa-products salla-product-card img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0 !important;
+  background: var(--wafa-blush, #EFE4DB);
+}
+.wafa-products salla-product-card .s-product-card-content-title,
+.wafa-products salla-product-card .s-product-card-content-title a {
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.wafa-products salla-product-card salla-add-product-button button,
+.wafa-products salla-product-card .s-button-element {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--wafa-ink, #1C1816) !important;
+  color: var(--wafa-ink, #1C1816) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Header, footer, forms, product page, cart                           */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .wafa-icon-btn { @apply flex h-11 w-11 items-center justify-center text-wafa-ink transition-colors hover:text-wafa-accent; }
+
+  /* Forms */
+  .wafa-field { @apply flex flex-col gap-2 text-sm; }
+  .wafa-input, .wafa-select {
+    @apply w-full rounded-wafa border border-wafa-border bg-[#FBF8F5] px-4 py-[15px] text-[15px] text-wafa-ink
+           focus:border-wafa-ink focus:outline-none focus:ring-1 focus:ring-wafa-ink;
+  }
+  .wafa-select { @apply w-auto py-2.5; }
+  .wafa-btn:disabled { @apply cursor-not-allowed opacity-50; }
+
+  /* Accordion + rich text */
+  .wafa-summary { @apply flex cursor-pointer list-none justify-between py-5 text-base; }
+  .wafa-summary::-webkit-details-marker { display: none; }
+  details[open] > .wafa-summary span { transform: rotate(45deg); }
+  .wafa-summary span { @apply transition-transform; }
+  .wafa-prose { @apply text-[15px] leading-[2] text-wafa-body; }
+  .wafa-prose p { @apply mb-4; }
+  .wafa-prose ul { @apply mb-4 list-disc ps-5; }
+  .wafa-prose a { @apply border-b border-wafa-ink text-wafa-ink; }
+}
+
+/* Header: Salla web components restyled to thin, square, ink */
+.wafa-header { border-bottom: 0; }
+.wafa-header custom-main-menu a { color: var(--wafa-ink); font-size: 15px; }
+.wafa-header custom-main-menu a:hover { color: var(--wafa-accent); }
+.wafa-header salla-search .s-search-input { border-radius: 0 !important; background: transparent !important; }
+.wafa-header salla-cart-summary .s-cart-summary-count { background: var(--wafa-accent) !important; color: #fff !important; }
+.wafa-header salla-cart-summary .s-cart-summary-total { display: none; }
+
+/* Footer menu */
+.wafa-footer salla-menu a { color: var(--wafa-cream, #EFE4DB); font-size: 14px; line-height: 2.2; }
+.wafa-footer salla-menu a:hover { color: #fff; }
+.wafa-footer salla-payments img { filter: grayscale(1) brightness(1.6); opacity: .8; }
+
+/* Breadcrumbs */
+.wafa-breadcrumbs a { color: var(--wafa-muted, #6E5F57); }
+
+/* Category grid: 3 across beside the filters */
+.wafa-products--grid salla-products-list,
+.wafa-products--grid .s-products-list-wrapper { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 20px; }
+
+/* Filters sidebar */
+.wafa-filters salla-filters .s-filters-widget-title { font-family: Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; font-size: 11px; color: #6E5F57; }
+.wafa-filters salla-filters input[type="checkbox"], .wafa-filters salla-filters input[type="radio"] { accent-color: var(--wafa-ink); }
+
+/* Product page */
+.wafa-gallery salla-slider .swiper-slide img { border-radius: 0; }
+.wafa-gallery salla-slider [slot="thumbs"] .swiper-slide { opacity: .7; border: 1px solid transparent; }
+.wafa-gallery salla-slider [slot="thumbs"] .swiper-slide-thumb-active { opacity: 1; border-color: var(--wafa-ink); }
+.wafa-product-form .s-product-options-option-label { font-size: 14px; }
+.wafa-product-form .s-product-options-thumbnails-wrapper label,
+.wafa-product-form .s-product-options-colors-wrapper label { border-radius: 0 !important; }
+.wafa-qty .s-quantity-input-container { border-radius: 0 !important; border-color: var(--wafa-border, #CDBFB4) !important; height: 56px; }
+.wafa-add-btn .s-button-element {
+  border-radius: 0 !important; height: 56px; font-size: 16px;
+  background: var(--wafa-ink) !important; border: 1px solid var(--wafa-ink) !important; color: var(--wafa-bg) !important;
+}
+.wafa-add-btn .s-button-element:hover { background: var(--wafa-accent) !important; border-color: var(--wafa-accent) !important; }
+
+/* Cart page (checkout itself is Salla's) */
+.cart-item, .cart-summary, .s-cart-summary-wrapper { border-radius: 0 !important; box-shadow: none !important; }
+.cart-summary { background: var(--wafa-blush) !important; }
+salla-button[type="submit"] .s-button-element,
+.cart-submit-wrapper .s-button-element { border-radius: 0 !important; background: var(--wafa-ink) !important; }
